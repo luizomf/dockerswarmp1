@@ -21,7 +21,7 @@ TIMEZONE='America/Sao_Paulo'
 GIT_USERNAME="luizomf"
 GIT_EMAIL="luizomf@gmail.com"
 
-ADMIN_SSH_CIDR="${ADMIN_SSH_CIDR:-187.108.118.25/32}"
+ADMIN_SSH_CIDR="${ADMIN_SSH_CIDR:?set it to your own public IP, as address/32: it is who may reach SSH}"
 WG_CIDR="${WG_CIDR:-10.100.0.0/24}"
 WG_INTERFACE="${WG_INTERFACE:-wg0}"
 
@@ -329,7 +329,7 @@ EOF
 # sudo ufw allow from 76.13.71.178 to any port 51820 proto udp comment "WireGuard swarm"
 # sudo ufw allow from 191.101.70.130 to any port 51820 proto udp comment "WireGuard swarm"
 # sudo ufw allow from 89.116.73.152 to any port 51820 proto udp comment "WireGuard swarm"
-# sudo ufw allow from 187.108.118.25 to any port 51820 proto udp comment "WireGuard admin"
+# sudo ufw allow from 203.0.113.10 to any port 51820 proto udp comment "WireGuard admin"
 
 ## Enable wireguard
 #sudo systemctl enable wg-quick@wg0
