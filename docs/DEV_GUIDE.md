@@ -182,19 +182,19 @@ necessário.
 
 | Ação       | Protocolo | Porta   | Origem (Source)                       | Descrição                                  |
 | :--------- | :-------- | :------ | :------------------------------------ | :----------------------------------------- |
-| **Accept** | TCP       | Any     | `187.108.118.25` (Seu IP)             | Acesso total do admin (SSH, etc)           |
+| **Accept** | TCP       | Any     | `203.0.113.10` (Seu IP)             | Acesso total do admin (SSH, etc)           |
 | **Accept** | TCP       | Any     | `89.116...`, `191.101...`, `76.13...` | Comunicação total entre os nós (Swarm TCP) |
 | **Accept** | UDP       | `4789`  | `89.116...`, `191.101...`, `76.13...` | Swarm Overlay Network (VXLAN)              |
 | **Accept** | UDP       | `7946`  | `89.116...`, `191.101...`, `76.13...` | Swarm Container Network Discovery          |
 | **Accept** | ICMP      | Any     | `89.116...`, `191.101...`, `76.13...` | Ping entre os nós                          |
-| **Accept** | ICMP      | Any     | `187.108.118.25` (Seu IP)             | Ping do admin                              |
+| **Accept** | ICMP      | Any     | `203.0.113.10` (Seu IP)             | Ping do admin                              |
 | **Accept** | HTTPS     | `443`   | `Any` (Qualquer)                      | Tráfego Web Seguro (Traefik)               |
 | **Accept** | HTTP      | `80`    | `Any` (Qualquer)                      | Tráfego Web (Traefik)                      |
 | **Accept** | UDP       | `51820` | IPs dos Nós + Seu IP                  | WireGuard VPN                              |
-| **Accept** | TCP       | `8080`  | `187.108.118.25` (Seu IP)             | Traefik Dashboard (Dev/Debug)              |
+| **Accept** | TCP       | `8080`  | `203.0.113.10` (Seu IP)             | Traefik Dashboard (Dev/Debug)              |
 | **Drop**   | Any       | Any     | `Any`                                 | **Regra Final: Bloqueia todo o resto**     |
 
-> **Nota:** Certifique-se de substituir o IP `187.108.118.25` pelo **SEU IP**
+> **Nota:** Certifique-se de substituir o IP `203.0.113.10` pelo **SEU IP**
 > atual de internet. Os demais IPs devem ser os IPs das suas outras VPSs.
 
 > **Importante:** Essa configuração protege a borda. Ainda assim, configuraremos
@@ -454,7 +454,7 @@ recursos. O Fail2Ban bloqueia IPs que tentam conectar e falham repetidamente.
 
 ```bash
 # Defina o IP da sua casa/escritório para nunca ser banido (whitelist)
-export ADMIN_SSH_CIDR="187.108.118.25/32" # <-- Troque pelo SEU IP
+export ADMIN_SSH_CIDR="203.0.113.10/32" # <-- Troque pelo SEU IP
 export FAIL2BAN_IGNOREIP="$ADMIN_SSH_CIDR 127.0.0.1/8 ::1"
 
 # Instala o Fail2Ban
@@ -499,7 +499,7 @@ bloqueado.
 
 ```bash
 # Defina seu IP e a rede da VPN
-export ADMIN_SSH_CIDR="187.108.118.25/32"    # <-- Troque pelo SEU IP
+export ADMIN_SSH_CIDR="203.0.113.10/32"    # <-- Troque pelo SEU IP
 export WG_CIDR="10.100.0.0/24"              # Rede interna que usaremos no WireGuard
 export WG_INTERFACE="wg0"                   # Interface do WireGuard
 

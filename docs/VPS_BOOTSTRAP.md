@@ -25,7 +25,7 @@ Isso é no hpanel da Hostinger:
 
 ```
 ACTION   PROTOCOL  PORT(S)     SOURCE           SOURCE_DETAIL
-Accept   TCP       Any         Custom           187.108.118.25
+Accept   TCP       Any         Custom           203.0.113.10
 Accept   TCP       Any         Custom           89.116.73.152
 Accept   TCP       Any         Custom           191.101.70.130
 Accept   TCP       Any         Custom           76.13.71.178
@@ -47,11 +47,11 @@ Accept   HTTP      80          Any              Any
 
 Accept   UDP       51820       Custom           191.101.70.130
 Accept   UDP       51820       Custom           89.116.73.152
-Accept   UDP       51820       Custom           187.108.118.25
+Accept   UDP       51820       Custom           203.0.113.10
 Accept   UDP       51820       Custom           76.13.71.178
 
-Accept   TCP       8080        Custom           187.108.118.25
-Accept   ICMP      Any         Custom           187.108.118.25
+Accept   TCP       8080        Custom           203.0.113.10
+Accept   ICMP      Any         Custom           203.0.113.10
 
 Drop     Any       Any         Any              Any
 ```
@@ -94,7 +94,7 @@ Variáveis úteis (exemplos):
 
 ```bash
 # admin IP para SSH
-export ADMIN_SSH_CIDR="187.108.118.25/32"
+export ADMIN_SSH_CIDR="203.0.113.10/32"
 
 # rede do WireGuard (Swarm e NFS passam por aqui)
 export WG_CIDR="10.100.0.0/24"
